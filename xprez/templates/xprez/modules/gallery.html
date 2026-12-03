@@ -7,7 +7,7 @@
     {% xprez_thumbnail_format "gallery_lightbox" as thumbnail_format %}
     {% xprez_thumbnail_quality "gallery_lightbox" as thumbnail_quality %}
     {% for item in items %}
-        {% with alt=item.alt_text|default:item.description geoms=item.srcset_geometries %}
+        {% with alt=item.alt_text|default:item.description|default:"" geoms=item.srcset_geometries %}
         <figure class="xprez-gallery__item-cont{% if module.lightbox %} js-photo{% endif %}"
             {% if module.lightbox %}
                 {% thumbnail item.file "2000x2000" upscale=false format=thumbnail_format quality=thumbnail_quality filename_stem=alt as thumb %}
@@ -15,7 +15,7 @@
                 data-original_width="{{ thumb.width }}"
                 data-original_height="{{ thumb.height }}"
                 {% endthumbnail %}
-                data-title="{{ item.description }}"
+                data-title="{{ item.description|default:"" }}"
             {% endif %}
             data-alt="{{ alt }}"
         >
