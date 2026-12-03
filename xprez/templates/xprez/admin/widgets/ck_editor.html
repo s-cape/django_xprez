@@ -3,8 +3,18 @@
 </div>
 <div class="ck-editor" data-xprez-ck-editor data-id="{{ widget.name }}"></div>
 <script>
-    initializeCkEditor(
-        document.getElementById('id_{{ widget.name }}'),
-        document.querySelector('[data-xprez-ck-editor][data-id="{{ widget.name }}"]')
-    );
+    (function () {
+        // Form media may load after the widget, so wait for the document to be parsed
+        function init() {
+            initializeCkEditor(
+                document.getElementById('id_{{ widget.name }}'),
+                document.querySelector('[data-xprez-ck-editor][data-id="{{ widget.name }}"]')
+            );
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
 </script>
