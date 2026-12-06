@@ -45,7 +45,8 @@
 	figcaption {
         font-style: #{$x-numbers-figcaption-font-style};
         opacity: #{$x-numbers-figcaption-opacity};
-        text-align: #{$x-numbers-figcaption-text-align};  
+        text-align: var(--x-caption-align);
+        align-self: stretch;
 		text-transform: #{$x-numbers-figcaption-text-transform}; 
 		font-weight: #{$x-numbers-figcaption-font-weight};
 		letter-spacing: 0.05rem;;

@@ -3,7 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from example_app.models import Page
-from xprez.models import Section, TextModule
+from xprez.models import NumbersModule, Section, TextModule
 
 
 def _setup_user_and_login(client):
@@ -111,3 +111,43 @@ class SectionGapTest(TestCase):
         css = Section.objects.get(pk=self.section.pk).render_css_variables()
         self.assertIn("--x-gap: 20px", css)
         self.assertIn("--x-gap-y: 7px", css)
+
+
+class NumbersModuleTest(TestCase):
+    def setUp(self):
+        page = Page.objects.create(title="Test Page", slug="test-page")
+        section = Section.objects.create(container=page, saved=True)
+        self.module = NumbersModule.objects.create(section=section, saved=True)
+        self.item = self.module.items.get()
+        self.item.number = 1234567
+
+    def test_thousands_separator_default_on(self):
+        self.assertEqual(self.item.number_display(), "1,234,567")
+
+    def test_thousands_separator_off(self):
+        self.item.thousands_separator = False
+        self.assertEqual(self.item.number_display(), "1234567")
+
+    def test_caption_align_default_right(self):
+        self.assertEqual(self.module.get_css_variables()["caption-align"], "right")
+
+    def test_caption_align(self):
+        self.module.caption_align = "center"
+        self.assertEqual(self.module.get_css_variables()["caption-align"], "center")
+
+    def test_item_form_format_select(self):
+        form_class = self.module.get_admin_item_form_class(self.item)
+        self.assertEqual(form_class.__name__, "NumbersItemForm")
+        for raw, expected in (("False", False), ("True", True)):
+            form = form_class(
+                None,
+                instance=self.item,
+                data={
+                    "number": "1234567",
+                    "caption": "",
+                    "suffix": "",
+                    "thousands_separator": raw,
+                },
+            )
+            self.assertTrue(form.is_valid(), form.errors)
+            self.assertIs(form.save(commit=False).thousands_separator, expected)

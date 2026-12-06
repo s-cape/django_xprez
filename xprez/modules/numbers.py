@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 
 from xprez import constants
-from xprez.admin.forms import ModuleForm
+from xprez.admin.forms import ModuleForm, MultiModuleItemForm
 from xprez.conf import defaults
 from xprez.models.configs import ModuleConfig
 from xprez.models.mixins.font_size import FontSizeModuleMixin
@@ -12,13 +12,24 @@ from xprez.models.multi_module import MultiModule, MultiModuleItem
 
 
 class NumbersModule(FontSizeModuleMixin, MultiModule):
+
     front_cacheable = True
     config_model = "xprez.NumbersConfig"
     front_template_name = "xprez/modules/numbers.html"
     admin_template_name = "xprez/admin/modules/numbers/numbers.html"
     admin_item_template_name = "xprez/admin/modules/numbers/numbers_item.html"
     admin_form_class = "xprez.modules.numbers.NumbersModuleForm"
+    admin_item_form_class = "xprez.modules.numbers.NumbersItemForm"
     admin_icon_template_name = "xprez/shared/icons/modules/numbers.html"
+
+    caption_align = models.CharField(
+        _("Caption align"),
+        max_length=20,
+        choices=constants.TEXT_ALIGN_CHOICES,
+        default=defaults.XPREZ_DEFAULTS["module"]["xprez.NumbersModule"][
+            "caption_align"
+        ],
+    )
 
     class Meta:
         verbose_name = _("Numbers")
@@ -37,6 +48,11 @@ class NumbersModule(FontSizeModuleMixin, MultiModule):
         kwargs["no_initial_item"] = True
         return super().duplicate_to(target_section, saved=saved, **kwargs)
 
+    def get_css_variables(self):
+        variables = super().get_css_variables()
+        variables["caption-align"] = self.caption_align
+        return variables
+
     def preview_text(self):
         count = self.items.count()
         return ngettext("%(count)s item", "%(count)s items", count) % {"count": count}
@@ -52,10 +68,16 @@ class NumbersItem(MultiModuleItem):
     number = models.IntegerField(null=True, blank=True)
     suffix = models.CharField(max_length=10, null=True, blank=True)
     caption = models.CharField(max_length=100, blank=True)
+    thousands_separator = models.BooleanField(_("Thousands separator"), default=True)
 
     def number_intcomma(self):
         """Comma-separated thousands."""
         return f"{self.number:,}" if self.number is not None else ""
+
+    def number_display(self):
+        if self.thousands_separator:
+            return self.number_intcomma()
+        return str(self.number) if self.number is not None else ""
 
 
 class NumbersConfig(ModuleConfig):
@@ -106,4 +128,17 @@ class NumbersConfig(ModuleConfig):
 
 
 class NumbersModuleForm(ModuleForm):
-    options_fields = ModuleForm.options_fields + ("font_size",)
+    options_fields = ModuleForm.options_fields + ("font_size", "caption_align")
+
+
+class NumbersItemForm(MultiModuleItemForm):
+    # A select showing both formats explains itself better than a checkbox.
+    thousands_separator = forms.TypedChoiceField(
+        label=_("Format"),
+        choices=((True, "1,000"), (False, "1000")),
+        coerce=lambda value: value in (True, "True"),
+        initial=True,
+    )
+
+    class Meta(MultiModuleItemForm.Meta):
+        model = NumbersItem

@@ -441,6 +441,7 @@ XPREZ_DEFAULTS = {
         },
         "xprez.NumbersModule": {
             "font_size": constants.FONT_SIZE_NORMAL,
+            "caption_align": constants.TEXT_ALIGN_RIGHT,
         },
         "xprez.CodeTemplateModule": {
             "font_size": constants.FONT_SIZE_NORMAL,

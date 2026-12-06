@@ -3,10 +3,16 @@
 {% block header_content %}
     {% include "xprez/admin/form/errors.html" with errors=item.admin_form.non_field_errors %}
     <div class="xprez-option-row">
-        {% include "xprez/admin/form/field.html" with field=item.admin_form.number size="sm" %}
-        {% include "xprez/admin/form/field.html" with field=item.admin_form.suffix size="sm" %}
-        {% include "xprez/admin/form/field.html" with field=item.admin_form.caption size="flex-auto" %}
+        {% include "xprez/admin/form/field.html" with field=item.admin_form.number size="flex-1" %}
+        {% include "xprez/admin/form/field.html" with field=item.admin_form.suffix size="flex-1" %}
+        {% include "xprez/admin/form/field.html" with field=item.admin_form.thousands_separator size="flex-0" %}
     </div>
 {% endblock %}
 
-{% block content %}{% endblock %}
+{% block content %}
+    <div class="xprez-admin-multi-item__fields">
+        <div class="xprez-option-row">
+            {% include "xprez/admin/form/field.html" with field=item.admin_form.caption size="flex-auto" %}
+        </div>
+    </div>
+{% endblock %}
