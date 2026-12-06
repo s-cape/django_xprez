@@ -43,9 +43,17 @@
     <div class="xprez-option-row">
         {% include "xprez/admin/form/field.html" with field=config.admin_form.columns %}
     </div>
+
+    <div class="xprez-option-group__subtitle">{% trans "Gap" %}</div>
     <div class="xprez-option-row">
-        {% include "xprez/admin/form/field.html" with field=config.admin_form.gap_choice size="flex-1" %}
+        {% include "xprez/admin/form/field.html" with field=config.admin_form.gap_choice label=False icon="xprez-icon-gap_h" size="flex-1" %}
         {% include "xprez/admin/form/field.html" with field=config.admin_form.gap_custom label=False suffix=config.units.gap.custom attributes="data-hidden data-show-when=\""|add:config.admin_form.gap_choice.html_name|add:":custom\""|safe size="flex-0" %}
+        {% include "xprez/admin/form/field_link.html" with field_link=config.admin_form.gap_choice.html_name|add:":"|add:config.admin_form.gap_y_choice.html_name|add:","|add:config.admin_form.gap_custom.html_name|add:":"|add:config.admin_form.gap_y_custom.html_name field_link_icon="xprez-icon-gap" %}
+    </div>
+    <div class="xprez-option-row">
+        {% include "xprez/admin/form/field.html" with field=config.admin_form.gap_y_choice label=False icon="xprez-icon-gap_v" size="flex-1" %}
+        {% include "xprez/admin/form/field.html" with field=config.admin_form.gap_y_custom label=False suffix=config.units.gap.custom attributes="data-hidden data-show-when=\""|add:config.admin_form.gap_y_choice.html_name|add:":custom\""|safe size="flex-0" %}
+        <div class="xprez-option__btn-spacer"></div>
     </div>
 
     <div class="xprez-option-group__subtitle">{% trans "Content alignment" %}</div>

@@ -4,7 +4,8 @@
 
     &-inner {
         display: grid;
-        gap: var(--x-gap);
+        column-gap: var(--x-gap);
+        row-gap: var(--x-gap-y, var(--x-gap));
         grid-template-columns: repeat(var(--x-columns), 1fr);
         align-content: var(--x-vertical-align-grid);
         justify-items: var(--x-horizontal-align-grid);

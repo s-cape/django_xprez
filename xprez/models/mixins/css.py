@@ -59,17 +59,21 @@ class CssMixin:
     def get_css_classes(self):
         return {}
 
-    def _get_choice_or_custom(self, field_prefix):
-        """Get CSS value - transformed choice or formatted custom."""
+    def _get_choice_or_custom(self, field_prefix, css_key=None):
+        """
+        Get CSS value - transformed choice or formatted custom.
+        css_key: XPREZ_CSS key to use instead of field_prefix (shared scales).
+        """
+        css_key = css_key or field_prefix
         choice_value = getattr(self, f"{field_prefix}_choice")
         if choice_value == constants.CUSTOM:
             return self._format_css_value(
-                self._get_css_config(field_prefix),
+                self._get_css_config(css_key),
                 self._get_value_or_default(f"{field_prefix}_custom"),
                 choice_value,
             )
         else:
-            return self._transform_css(field_prefix, choice_value)
+            return self._transform_css(css_key, choice_value)
 
     def _get_value_or_default(self, field_name):
         """Return value if non-empty, else resolve default for field_name."""

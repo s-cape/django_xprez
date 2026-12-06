@@ -110,10 +110,16 @@ class Section(ContentFrontCacheMixin, ConfigParentMixin, SectionBase):
         return all(m.polymorph.front_cacheable for m in self.get_modules_front())
 
     def build_config(self, css_breakpoint):
+        config_defaults = settings.XPREZ_DEFAULTS["section_config"]["default"]
         return self.configs.model(
             section=self,
             css_breakpoint=css_breakpoint,
-            **settings.XPREZ_DEFAULTS["section_config"]["default"],
+            **{
+                # Vertical gap follows the gap defaults unless set explicitly.
+                "gap_y_choice": config_defaults["gap_choice"],
+                "gap_y_custom": config_defaults["gap_custom"],
+                **config_defaults,
+            },
         )
 
     def get_css_config_keys(self):
