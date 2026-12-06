@@ -3,8 +3,10 @@
 ## Sections are grids
 
 A section lays its modules out in a grid. The section's config sets the
-number of `columns` ({{ columns|first }} to {{ columns|last }}) and the `gap` between them; each module's config
-sets how many columns it spans (`colspan`) and rows (`rowspan`).
+number of `columns` ({{ columns|first }} to {{ columns|last }}) and the gap between them: `gap` between
+columns and `gap_y` between rows (set both to the same value for an even
+gap). Each module's config sets how many columns it spans (`colspan`) and
+rows (`rowspan`).
 
 Modules fill the grid in their `position` order. To put two modules side by
 side, give the section two columns and each module `colspan: 1`. To have one
@@ -26,7 +28,7 @@ the base only where they differ:
 
 ## Spacing and look
 
-Spacing (`padding_*`, `margin_bottom`, `gap`) and widths (`max_width`) are
+Spacing (`padding_*`, `margin_bottom`, `gap`, `gap_y`) and widths (`max_width`) are
 choices from a fixed scale, with a `custom` value as an escape hatch. Use
 the scale; custom values make pages inconsistent.
 

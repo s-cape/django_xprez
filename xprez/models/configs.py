@@ -210,13 +210,22 @@ class SectionConfig(ConfigBase):
     )
 
     gap_choice = models.CharField(
-        _("Gap"),
+        _("Horizontal gap"),
         max_length=20,
         choices=constants.GAP_CHOICES,
         default=defaults.XPREZ_DEFAULTS["section_config"]["default"]["gap_choice"],
         blank=True,
     )
     gap_custom = models.PositiveIntegerField(null=True, blank=True)
+    # gap_* is the horizontal (column) gap, gap_y_* the vertical (row) gap.
+    gap_y_choice = models.CharField(
+        _("Vertical gap"),
+        max_length=20,
+        choices=constants.GAP_CHOICES,
+        default=defaults.XPREZ_DEFAULTS["section_config"]["default"]["gap_choice"],
+        blank=True,
+    )
+    gap_y_custom = models.PositiveIntegerField(null=True, blank=True)
 
     vertical_align_grid = models.CharField(
         max_length=20,
@@ -251,6 +260,7 @@ class SectionConfig(ConfigBase):
                 f"{self._get_choice_or_custom('padding_left')}"
             ),
             "gap": self._get_choice_or_custom("gap"),
+            "gap-y": self._get_choice_or_custom("gap_y", css_key="gap"),
             "vertical-align-grid": self.vertical_align_grid,
             "horizontal-align-grid": self.horizontal_align_grid,
         }

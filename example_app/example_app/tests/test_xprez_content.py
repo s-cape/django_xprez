@@ -81,3 +81,33 @@ class CssVariablesTest(TestCase):
         self.assertNotIn("script", css)
         self.assertNotIn("background-color", css)
         self.assertEqual(css.count("</style>"), 1)
+
+
+class SectionGapTest(TestCase):
+    def setUp(self):
+        self.page = Page.objects.create(title="Test Page", slug="test-page")
+        self.section = Section.objects.create(container=self.page, saved=True)
+
+    def test_default_gap_y_follows_gap(self):
+        config = self.section.build_config(0)
+        self.assertEqual(config.gap_y_choice, config.gap_choice)
+        css = config.get_css_variables()
+        self.assertEqual(css["gap-y"], css["gap"])
+
+    def test_default_gap_y_follows_overridden_gap_setting(self):
+        with self.settings(
+            XPREZ_DEFAULTS={"section_config": {"default": {"gap_choice": "large"}}}
+        ):
+            config = self.section.build_config(0)
+        self.assertEqual(config.gap_y_choice, "large")
+
+    def test_separate_gap_y(self):
+        config, _ = self.section.get_or_create_config(0)
+        config.saved = True
+        config.gap_choice = "small"
+        config.gap_y_choice = "custom"
+        config.gap_y_custom = 7
+        config.save()
+        css = Section.objects.get(pk=self.section.pk).render_css_variables()
+        self.assertIn("--x-gap: 20px", css)
+        self.assertIn("--x-gap-y: 7px", css)

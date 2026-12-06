@@ -339,6 +339,14 @@ XPREZ_DEFAULTS = {
                             4: constants.GAP_NONE,
                             5: constants.GAP_NONE,
                         },
+                        "gap_y_choice": {
+                            0: constants.GAP_NONE,
+                            1: constants.GAP_NONE,
+                            2: constants.GAP_NONE,
+                            3: constants.GAP_NONE,
+                            4: constants.GAP_NONE,
+                            5: constants.GAP_NONE,
+                        },
                     },
                 },
                 {
@@ -346,6 +354,14 @@ XPREZ_DEFAULTS = {
                     "label": "Small",
                     "config": {
                         "gap_choice": {
+                            0: constants.GAP_SMALL,
+                            1: constants.GAP_SMALL,
+                            2: constants.GAP_SMALL,
+                            3: constants.GAP_SMALL,
+                            4: constants.GAP_SMALL,
+                            5: constants.GAP_SMALL,
+                        },
+                        "gap_y_choice": {
                             0: constants.GAP_SMALL,
                             1: constants.GAP_SMALL,
                             2: constants.GAP_SMALL,
@@ -367,6 +383,14 @@ XPREZ_DEFAULTS = {
                             4: constants.GAP_MEDIUM,
                             5: constants.GAP_MEDIUM,
                         },
+                        "gap_y_choice": {
+                            0: constants.GAP_MEDIUM,
+                            1: constants.GAP_MEDIUM,
+                            2: constants.GAP_MEDIUM,
+                            3: constants.GAP_MEDIUM,
+                            4: constants.GAP_MEDIUM,
+                            5: constants.GAP_MEDIUM,
+                        },
                     },
                 },
                 {
@@ -374,6 +398,14 @@ XPREZ_DEFAULTS = {
                     "label": "Large",
                     "config": {
                         "gap_choice": {
+                            0: constants.GAP_LARGE,
+                            1: constants.GAP_LARGE,
+                            2: constants.GAP_LARGE,
+                            3: constants.GAP_LARGE,
+                            4: constants.GAP_LARGE,
+                            5: constants.GAP_LARGE,
+                        },
+                        "gap_y_choice": {
                             0: constants.GAP_LARGE,
                             1: constants.GAP_LARGE,
                             2: constants.GAP_LARGE,
