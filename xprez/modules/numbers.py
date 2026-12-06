@@ -131,12 +131,24 @@ class NumbersModuleForm(ModuleForm):
     options_fields = ModuleForm.options_fields + ("font_size", "caption_align")
 
 
+class BooleanChoiceField(forms.ChoiceField):
+    """Boolean rendered as a select; accepts what BooleanField accepts."""
+
+    def to_python(self, value):
+        return forms.NullBooleanField().to_python(value)
+
+    def validate(self, value):
+        if value is None:
+            raise forms.ValidationError(
+                self.error_messages["required"], code="required"
+            )
+
+
 class NumbersItemForm(MultiModuleItemForm):
     # A select showing both formats explains itself better than a checkbox.
-    thousands_separator = forms.TypedChoiceField(
+    thousands_separator = BooleanChoiceField(
         label=_("Format"),
         choices=((True, "1,000"), (False, "1000")),
-        coerce=lambda value: value in (True, "True"),
         initial=True,
     )
 

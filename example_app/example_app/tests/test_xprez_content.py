@@ -138,7 +138,14 @@ class NumbersModuleTest(TestCase):
     def test_item_form_format_select(self):
         form_class = self.module.get_admin_item_form_class(self.item)
         self.assertEqual(form_class.__name__, "NumbersItemForm")
-        for raw, expected in (("False", False), ("True", True)):
+        for raw, expected in (
+            ("False", False),
+            ("True", True),
+            ("false", False),
+            ("true", True),
+            (False, False),
+            (True, True),
+        ):
             form = form_class(
                 None,
                 instance=self.item,
@@ -151,3 +158,9 @@ class NumbersModuleTest(TestCase):
             )
             self.assertTrue(form.is_valid(), form.errors)
             self.assertIs(form.save(commit=False).thousands_separator, expected)
+
+    def test_item_form_format_select_renders_saved_value(self):
+        self.item.thousands_separator = False
+        form_class = self.module.get_admin_item_form_class(self.item)
+        html = str(form_class(None, instance=self.item)["thousands_separator"])
+        self.assertIn('<option value="False" selected>1000</option>', html)
