@@ -27,12 +27,13 @@ class XprezModelFormMixin:
             section_symlinks = instance.sectionsymlinks.all()
             container_symlinks = instance.containersymlinks.all()
             if data is not None:
-                section_pks = [int(pk) for pk in data.getlist("section-id")]
-                section_symlink_pks = [
-                    int(pk) for pk in data.getlist("section-symlink-id")
-                ]
+                # a plain dict (e.g. django-xprez-mcp's record_update) carries
+                # no sections: the container's own fields only
+                getlist = getattr(data, "getlist", lambda key: [])
+                section_pks = [int(pk) for pk in getlist("section-id")]
+                section_symlink_pks = [int(pk) for pk in getlist("section-symlink-id")]
                 container_symlink_pks = [
-                    int(pk) for pk in data.getlist("container-symlink-id")
+                    int(pk) for pk in getlist("container-symlink-id")
                 ]
                 sections = sections.filter(pk__in=section_pks)
                 section_symlinks = section_symlinks.filter(pk__in=section_symlink_pks)
